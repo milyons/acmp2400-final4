@@ -1,4 +1,4 @@
-name: Test Django Container 
+name: Test Django Container
 
 on: [push]
 
