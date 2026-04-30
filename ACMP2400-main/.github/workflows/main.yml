@@ -1,0 +1,21 @@
+name: Test Django Container
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build Docker Image
+        run: docker build -t my-django-app .
+
+      - name: Run Container
+        run: docker run -d -p 8000:8000 --name test-app my-django-app
+
+      - name: Check if App is Live
+        run: |
+          sleep 10
+          curl localhost:8000
