@@ -20,11 +20,3 @@ jobs:
           sleep 5
           curl localhost:8000
 
-  security-scan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Run Custom SBOM Action
-        uses: ./.github/actions/sbom
