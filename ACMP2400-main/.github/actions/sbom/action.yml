@@ -1,0 +1,5 @@
+name: 'SBOM Generator and Scanner'
+description: 'Generates an SBOM and scans for critical CVEs'
+runs:
+  using: 'docker'
+  image: 'Dockerfile'

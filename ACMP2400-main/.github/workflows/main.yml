@@ -13,9 +13,18 @@ jobs:
         run: docker build -t my-django-app .
 
       - name: Run Container
-        run: docker run -d -p 8000:8000 --name test-app my-django-app
+        run: docker run -d -p 8000:8000 --name django-container my-django-app
 
       - name: Check if App is Live
         run: |
-          sleep 10
+          sleep 5
           curl localhost:8000
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Run Custom SBOM Action
+        uses: ./.github/actions/sbom
